@@ -1,32 +1,33 @@
-name: .NET Console CI
-
+name: .NET Build and Run
 on:
   push:
-    branches: [master, main]
-
-  pull_request:
-    branches: [master, main]
-
+    branches:
+      - main
   workflow_dispatch:
 
 jobs:
   build-and-run:
-    runs-on: self-hosted
+    runs-on:
+      - self-hosted
+      - Linux
+      - X64
 
     steps:
-      - name: Checkout Repository
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup .NET
-        uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: '8.0.x'
+      - name: Verify Self-Hosted Runner
+        run: |
+          hostname
+          whoami
+          pwd
+          dotnet --version
 
       - name: Restore Dependencies
-        run: dotnet restore
+        run: dotnet restore dotnet-demo.csproj
 
-      - name: Build Project
-        run: dotnet build --configuration Release --no-restore
+      - name: Build Application
+        run: dotnet build dotnet-demo.csproj --configuration Release --no-restore
 
       - name: Run Application
-        run: dotnet run --configuration Release --no-build
+        run: dotnet run --project dotnet-demo.csproj --configuration Release --no-build
