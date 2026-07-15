@@ -33,4 +33,4 @@ jobs:
         run: dotnet build dotnet-console-app/dotnet-console-app.csproj --configuration Release --no-restore
 
       - name: Run application
-        run: dotnet run --project dotnet-console-app/dotnet-console-app.csproj --configuration Release --no-build
+        run: dotnet run --project dotnet-console-app/dotnet-console-app.csproj --configuration Release --no-builds
