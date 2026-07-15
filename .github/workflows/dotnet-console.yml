@@ -1,37 +1,36 @@
-name: .NET Build and Run
+name: .NET Console CI
 
 on:
   push:
-    branches:
-      - main
+    branches: [main, master]
+    paths:
+      - 'dotnet-console-app/**'
+      - '.github/workflows/dotnet-console.yml'
+  pull_request:
+    branches: [main, master]
+    paths:
+      - 'dotnet-console-app/**'
+      - '.github/workflows/dotnet-console.yml'
   workflow_dispatch:
 
 jobs:
   build-and-run:
-    runs-on:
-      - self-hosted
+    runs-on: self-hosted
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup .NET SDK
+      - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
 
-      - name: Verify Self-Hosted Runner
-        run: |
-          hostname
-          whoami
-          pwd
-          dotnet --version
+      - name: Restore dependencies
+        run: dotnet restore dotnet-console-app/dotnet-console-app.csproj
 
-      - name: Restore Dependencies
-        run: dotnet restore dotnet-demo.csproj
+      - name: Build application
+        run: dotnet build dotnet-console-app/dotnet-console-app.csproj --configuration Release --no-restore
 
-      - name: Build Application
-        run: dotnet build dotnet-demo.csproj --configuration Release --no-restore
-
-      - name: Run Application
-        run: dotnet run --project dotnet-demo.csproj --configuration Release --no-build
+      - name: Run application
+        run: dotnet run --project dotnet-console-app/dotnet-console-app.csproj --configuration Release --no-build
